@@ -1,0 +1,52 @@
+{
+  "policeCars": [
+    {
+      "name": "كراون فكتوريا",
+      "price": 0,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "تاهو شرطة",
+      "price": 50000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "دودج تشارجر",
+      "price": 75000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "جيب مصفح",
+      "price": 150000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "فورد F150",
+      "price": 90000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "بي ام شرطة",
+      "price": 200000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "جيب دورية",
+      "price": 40000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    },
+    {
+      "name": "سيارة مكافحة شغب",
+      "price": 300000,
+      "rode": "نـعـم",
+      "image": "https://i.imgur.com/70EFhFc.jpeg"
+    }
+  ]
+}

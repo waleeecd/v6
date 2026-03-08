@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Side | استعلام الإداري</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:rgba(13,7,20,0.5)}
+::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.3);border-radius:3px}
+
+body{background:#080410;font-family:'Tajawal',sans-serif;color:#dcddde;min-height:100vh;display:flex;flex-direction:column;align-items:center;position:relative;overflow-x:hidden}
+
+/* Background orbs */
+.bg-orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;animation:orbFloat 8s ease-in-out infinite}
+.bg-orb.a{width:500px;height:500px;background:rgba(71,2,131,0.15);top:-150px;right:-150px}
+.bg-orb.b{width:400px;height:400px;background:rgba(124,58,237,0.1);bottom:-150px;left:-150px;animation-delay:-4s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+
+/* Header */
+.page-header{width:100%;padding:20px 30px;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-icon{width:38px;height:38px;background:linear-gradient(135deg,#470283,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:13px}
+.brand h2{color:#fff;font-size:18px;font-weight:900}
+.header-links{display:flex;gap:10px}
+.header-links a{padding:8px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;transition:all 0.2s}
+.btn-home{background:rgba(59,130,246,0.1);color:#60a5fa;border:1px solid rgba(59,130,246,0.15)}
+.btn-home:hover{background:rgba(59,130,246,0.2)}
+.btn-login{background:rgba(124,58,237,0.15);color:#c4b5fd;border:1px solid rgba(124,58,237,0.2)}
+.btn-login:hover{background:rgba(124,58,237,0.25)}
+
+/* Search Section */
+.search-section{position:relative;z-index:2;width:100%;max-width:600px;padding:60px 20px 30px;text-align:center}
+.search-title{font-size:32px;font-weight:900;color:#fff;margin-bottom:8px}
+.search-title span{background:linear-gradient(135deg,#a855f7,#7c3aed);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.search-subtitle{color:#6b5a85;font-size:14px;margin-bottom:30px}
+
+.search-box{display:flex;gap:10px;margin-bottom:16px}
+.search-box input{flex:1;padding:14px 20px;background:rgba(16,8,28,0.8);border:1px solid rgba(124,58,237,0.2);border-radius:14px;color:#e8d5f5;font-family:'Tajawal',sans-serif;font-size:15px;outline:none;transition:border-color 0.3s}
+.search-box input:focus{border-color:#7c3aed;box-shadow:0 0 20px rgba(124,58,237,0.15)}
+.search-box input::placeholder{color:#4a3a5e}
+.search-btn{padding:14px 28px;background:linear-gradient(135deg,#7c3aed,#6d28d9);color:#fff;border:none;border-radius:14px;font-family:'Tajawal',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.3s;white-space:nowrap}
+.search-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(124,58,237,0.4)}
+.search-btn:active{transform:translateY(0)}
+.search-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
+.search-hint{color:#3d2a55;font-size:12px}
+
+/* Results */
+.results-section{position:relative;z-index:2;width:100%;max-width:900px;padding:0 20px 40px}
+
+/* Profile Header */
+.profile-header{display:flex;align-items:center;gap:20px;padding:28px;background:rgba(16,8,28,0.7);border:1px solid rgba(124,58,237,0.12);border-radius:20px;margin-bottom:20px;backdrop-filter:blur(10px)}
+.profile-avatar{width:72px;height:72px;border-radius:50%;border:3px solid rgba(124,58,237,0.3);object-fit:cover}
+.profile-info h2{color:#fff;font-size:22px;font-weight:800;margin-bottom:4px}
+.profile-info .user-id{color:#6b5a85;font-size:12px;font-family:monospace}
+.profile-rank-badge{margin-right:auto;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rank-number{font-size:36px;font-weight:900;background:linear-gradient(135deg,#c084fc,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.rank-label{color:#6b5a85;font-size:11px;font-weight:600}
+
+/* Stats Grid */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px}
+.stat-card{background:rgba(16,8,28,0.6);border:1px solid rgba(124,58,237,0.08);border-radius:14px;padding:18px 14px;text-align:center;transition:all 0.3s}
+.stat-card:hover{border-color:rgba(124,58,237,0.25);transform:translateY(-2px)}
+.stat-card .stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:14px}
+.stat-card .stat-value{font-size:24px;font-weight:900;color:#fff;margin-bottom:2px}
+.stat-card .stat-label{font-size:11px;color:#6b5a85}
+.stat-card.total-card{background:linear-gradient(135deg,rgba(71,2,131,0.3),rgba(124,58,237,0.1));border-color:rgba(124,58,237,0.2)}
+.stat-card.total-card .stat-value{font-size:32px;background:linear-gradient(135deg,#c084fc,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.icon-purple{background:rgba(124,58,237,0.12);color:#a78bfa}
+.icon-blue{background:rgba(59,130,246,0.12);color:#60a5fa}
+.icon-green{background:rgba(34,197,94,0.12);color:#4ade80}
+.icon-amber{background:rgba(245,158,11,0.12);color:#fbbf24}
+.icon-rose{background:rgba(244,63,94,0.12);color:#fb7185}
+.icon-cyan{background:rgba(6,182,212,0.12);color:#22d3ee}
+.icon-main{background:linear-gradient(135deg,rgba(71,2,131,0.3),rgba(124,58,237,0.2));color:#c084fc}
+
+/* Content Grid */
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.section-card{background:rgba(16,8,28,0.6);border:1px solid rgba(124,58,237,0.08);border-radius:18px;padding:22px;transition:border-color 0.3s}
+.section-card:hover{border-color:rgba(124,58,237,0.15)}
+.section-card h3{display:flex;align-items:center;gap:8px;color:#e8d5f5;font-size:15px;font-weight:700;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid rgba(124,58,237,0.06)}
+.section-card h3 i{color:#7c3aed;font-size:13px}
+
+/* Progress */
+.progress-item{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.progress-label{min-width:70px;font-size:12px;color:#8b7aaa;font-weight:500}
+.progress-bar-wrap{flex:1;height:7px;background:rgba(124,58,237,0.08);border-radius:4px;overflow:hidden}
+.progress-bar{height:100%;border-radius:4px;transition:width 1s ease}
+.progress-bar.purple{background:linear-gradient(90deg,#7c3aed,#a855f7)}
+.progress-bar.blue{background:linear-gradient(90deg,#3b82f6,#60a5fa)}
+.progress-bar.green{background:linear-gradient(90deg,#22c55e,#4ade80)}
+.progress-bar.amber{background:linear-gradient(90deg,#f59e0b,#fbbf24)}
+.progress-bar.rose{background:linear-gradient(90deg,#f43f5e,#fb7185)}
+.progress-bar.cyan{background:linear-gradient(90deg,#06b6d4,#22d3ee)}
+.progress-val{font-size:12px;color:#c4b5fd;font-weight:800;min-width:28px;text-align:left}
+
+/* Vacation & Tickets */
+.vacation-card{display:flex;align-items:center;gap:14px;padding:16px;border-radius:12px}
+.vacation-card.on{background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15)}
+.vacation-card.off{background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.1)}
+.vacation-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.vacation-card.on .vacation-icon{background:rgba(34,197,94,0.12);color:#4ade80}
+.vacation-card.off .vacation-icon{background:rgba(239,68,68,0.1);color:#f87171}
+.vacation-details h4{font-size:14px;font-weight:700;margin-bottom:2px}
+.vacation-card.on h4{color:#4ade80}
+.vacation-card.off h4{color:#f87171}
+.vacation-details p{font-size:12px;color:#6b5a85;line-height:1.7}
+.vacation-details strong{color:#a89bc4}
+
+.ticket-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.06);border-radius:10px;margin-bottom:6px}
+.ticket-item i{color:#a78bfa;font-size:13px}
+.ticket-item span{color:#c084fc;font-weight:700;font-size:13px}
+
+.no-data{text-align:center;padding:24px;color:#3d2a55;font-size:13px}
+.no-data i{font-size:26px;margin-bottom:8px;display:block;color:#2a1a40}
+
+/* Rank Section */
+.rank-section{display:flex;align-items:center;gap:18px;padding:18px;background:linear-gradient(135deg,rgba(71,2,131,0.15),rgba(124,58,237,0.05));border:1px solid rgba(124,58,237,0.1);border-radius:14px}
+.rank-circle{width:64px;height:64px;border-radius:50%;background:conic-gradient(#7c3aed var(--pct),rgba(124,58,237,0.1) 0);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rank-inner{width:50px;height:50px;border-radius:50%;background:#0f0820;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#c084fc}
+.rank-info h4{color:#e8d5f5;font-size:14px;font-weight:700;margin-bottom:2px}
+.rank-info p{color:#6b5a85;font-size:12px}
+
+/* Loading & Error */
+.loading-state{text-align:center;padding:40px}
+.loading-spinner{width:40px;height:40px;border:3px solid rgba(124,58,237,0.15);border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{color:#6b5a85;font-size:13px}
+
+.error-msg{text-align:center;padding:30px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.15);border-radius:16px;margin-top:10px}
+.error-msg i{font-size:28px;color:#f87171;margin-bottom:10px;display:block}
+.error-msg p{color:#f87171;font-size:14px;font-weight:600}
+
+.not-found{text-align:center;padding:40px;background:rgba(16,8,28,0.6);border:1px solid rgba(124,58,237,0.08);border-radius:20px}
+.not-found i{font-size:48px;color:#2a1a40;margin-bottom:14px;display:block}
+.not-found h3{color:#6b5a85;font-size:18px;font-weight:700;margin-bottom:6px}
+.not-found p{color:#3d2a55;font-size:13px}
+
+/* Footer */
+.page-footer{margin-top:auto;padding:20px;text-align:center;color:#2a1a40;font-size:11px;letter-spacing:1px}
+.page-footer span{color:#7c3aed}
+
+/* Responsive */
+@media(max-width:768px){
+.search-section{padding:30px 16px 20px}
+.search-title{font-size:24px}
+.search-box{flex-direction:column}
+.search-btn{width:100%}
+.profile-header{flex-direction:column;text-align:center;gap:14px}
+.profile-rank-badge{margin:0}
+.content-grid{grid-template-columns:1fr}
+.stats-grid{grid-template-columns:repeat(2,1fr)}
+.header-links{gap:6px}
+.header-links a{padding:6px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orb a"></div>
+<div class="bg-orb b"></div>
+
+<div class="page-header">
+    <a href="/" class="brand">
+        <div class="brand-icon">SS</div>
+        <h2>South Side</h2>
+    </a>
+    <div class="header-links">
+        <a href="/" class="btn-home"><i class="fas fa-globe"></i> الموقع</a>
+        <a href="/auth/login" class="btn-login"><i class="fas fa-sign-in-alt"></i> دخول</a>
+    </div>
+</div>
+
+<div class="search-section">
+    <h1 class="search-title"><i class="fas fa-search" style="color:#7c3aed"></i> استعلام <span>الإداري</span></h1>
+    <p class="search-subtitle">أدخل Discord ID الخاص بك لعرض نقاطك وترتيبك وإحصائياتك</p>
+    <div class="search-box">
+        <input type="text" id="discordId" placeholder="أدخل Discord ID..." maxlength="20" autocomplete="off">
+        <button class="search-btn" id="searchBtn" onclick="searchAdmin()"><i class="fas fa-search"></i> بحث</button>
+    </div>
+    <p class="search-hint">مثال: 1260498471119486986</p>
+</div>
+
+<div class="results-section" id="results" style="display:none"></div>
+
+<div class="page-footer">SOUTH <span>SIDE</span> SYSTEM</div>
+
+<script>
+const pointLabels = {
+    take_ticket: { name: 'التذاكر', color: 'purple', icon: 'fa-ticket-alt', cls: 'icon-purple' },
+    take_report: { name: 'البلاغات', color: 'rose', icon: 'fa-flag', cls: 'icon-rose' },
+    start_game: { name: 'بدء لعبة', color: 'green', icon: 'fa-gamepad', cls: 'icon-green' },
+    join_game: { name: 'انضمام لعبة', color: 'cyan', icon: 'fa-dice', cls: 'icon-cyan' },
+    assistant_game: { name: 'مساعد لعبة', color: 'blue', icon: 'fa-hands-helping', cls: 'icon-blue' },
+    id: { name: 'الهويات', color: 'amber', icon: 'fa-id-card', cls: 'icon-amber' },
+    gmc: { name: 'GMC', color: 'green', icon: 'fa-car', cls: 'icon-green' },
+    tf3el: { name: 'التفعيل', color: 'cyan', icon: 'fa-check-circle', cls: 'icon-cyan' },
+    hire: { name: 'التوظيف', color: 'blue', icon: 'fa-user-plus', cls: 'icon-blue' },
+    others: { name: 'أخرى', color: 'amber', icon: 'fa-ellipsis-h', cls: 'icon-amber' }
+};
+
+document.getElementById('discordId').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') searchAdmin();
+});
+
+// Only allow numbers in Discord ID input
+document.getElementById('discordId').addEventListener('input', (e) => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+});
+
+async function searchAdmin() {
+    const id = document.getElementById('discordId').value.trim();
+    if (!id || id.length < 17) return;
+
+    const btn = document.getElementById('searchBtn');
+    const results = document.getElementById('results');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري البحث...';
+    results.style.display = 'block';
+    results.innerHTML = '<div class="loading-state"><div class="loading-spinner"></div><div class="loading-text">جاري البحث عن البيانات...</div></div>';
+
+    try {
+        const res = await fetch(`/api/lookup/${id}`);
+        const data = await res.json();
+
+        if (!res.ok || !data.found) {
+            results.innerHTML = `<div class="not-found">
+                <i class="fas fa-user-slash"></i>
+                <h3>لم يتم العثور على بيانات</h3>
+                <p>تأكد من صحة Discord ID أو أن الإداري لديه نقاط مسجلة</p>
+            </div>`;
+            return;
+        }
+
+        renderResults(data);
+    } catch (err) {
+        results.innerHTML = `<div class="error-msg"><i class="fas fa-exclamation-triangle"></i><p>حدث خطأ في الاتصال، حاول مرة أخرى</p></div>`;
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-search"></i> بحث';
+    }
+}
+
+function renderResults(data) {
+    const results = document.getElementById('results');
+    const p = data.points || {};
+    const order = ['total','take_ticket','take_report','start_game','join_game','assistant_game','id','gmc','tf3el','hire','others'];
+
+    // Stats Cards
+    const statsHTML = order.filter(k => p[k] !== undefined).map(key => {
+        const isTotal = key === 'total';
+        const info = pointLabels[key] || {};
+        const icon = isTotal ? 'fa-star' : (info.icon || 'fa-circle');
+        const cls = isTotal ? 'icon-main' : (info.cls || 'icon-purple');
+        return `<div class="stat-card${isTotal ? ' total-card' : ''}">
+            <div class="stat-icon ${cls}"><i class="fas ${icon}"></i></div>
+            <div class="stat-value">${p[key]}</div>
+            <div class="stat-label">${isTotal ? 'المجموع' : (info.name || key)}</div>
+        </div>`;
+    }).join('');
+
+    // Progress Bars
+    const total = p.total || 1;
+    const barOrder = ['take_ticket','take_report','start_game','join_game','assistant_game','id','gmc','tf3el','hire','others'];
+    const barsHTML = barOrder.filter(k => p[k] && p[k] > 0).map(key => {
+        const info = pointLabels[key];
+        const pct = Math.min(100, Math.round((p[key] / total) * 100));
+        return `<div class="progress-item">
+            <span class="progress-label">${info.name}</span>
+            <div class="progress-bar-wrap"><div class="progress-bar ${info.color}" style="width:${pct}%"></div></div>
+            <span class="progress-val">${p[key]}</span>
+        </div>`;
+    }).join('') || '<div class="no-data"><i class="fas fa-chart-bar"></i>لا توجد نقاط بعد</div>';
+
+    // Rank
+    let rankHTML = '<div class="no-data"><i class="fas fa-trophy"></i>لا توجد بيانات ترتيب</div>';
+    if (data.rank && data.rank > 0) {
+        const pct = Math.round((1 - (data.rank - 1) / Math.max(data.totalAdmins, 1)) * 100);
+        rankHTML = `<div class="rank-section">
+            <div class="rank-circle" style="--pct:${pct}%">
+                <div class="rank-inner">#${data.rank}</div>
+            </div>
+            <div class="rank-info">
+                <h4>ترتيبك #${data.rank} من ${data.totalAdmins} إداري</h4>
+                <p>أنت في أعلى ${pct}% من الإداريين</p>
+            </div>
+        </div>`;
+    }
+
+    // Vacation
+    const v = data.vacation || {};
+    let vacHTML;
+    if (v.active) {
+        vacHTML = `<div class="vacation-card on">
+            <div class="vacation-icon"><i class="fas fa-umbrella-beach"></i></div>
+            <div class="vacation-details">
+                <h4>في إجازة حاليا</h4>
+                <p><strong>السبب:</strong> ${v.reason || 'غير محدد'}<br><strong>تنتهي:</strong> ${v.endAt ? new Date(v.endAt).toLocaleDateString('ar-SA', {year:'numeric',month:'long',day:'numeric'}) : 'غير محدد'}</p>
+            </div>
+        </div>`;
+    } else {
+        vacHTML = `<div class="vacation-card off">
+            <div class="vacation-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="vacation-details"><h4>لا يوجد إجازة</h4><p>حاليا في الخدمة</p></div>
+        </div>`;
+    }
+
+    // Tickets
+    let ticketsHTML = '<div class="no-data"><i class="fas fa-ticket-alt"></i>لا توجد تذاكر مستلمة</div>';
+    if (data.tickets && data.tickets.length > 0) {
+        ticketsHTML = data.tickets.map(t =>
+            `<div class="ticket-item"><i class="fas fa-ticket-alt"></i><span>${t.id}</span></div>`
+        ).join('');
+    }
+
+    results.innerHTML = `
+        <div class="profile-header">
+            <div style="display:flex;align-items:center;gap:16px;flex:1;flex-wrap:wrap">
+                <div>
+                    <h2 style="color:#fff;font-size:20px;font-weight:800">Discord ID: ${data.userId}</h2>
+                    <p style="color:#6b5a85;font-size:12px;margin-top:4px"><i class="fas fa-circle" style="color:#4ade80;font-size:8px"></i> إداري في South Side</p>
+                </div>
+            </div>
+            ${data.rank > 0 ? `<div class="profile-rank-badge"><div class="rank-number">#${data.rank}</div><div class="rank-label">الترتيب</div></div>` : ''}
+        </div>
+
+        <div class="stats-grid">${statsHTML}</div>
+
+        <div class="content-grid">
+            <div class="section-card">
+                <h3><i class="fas fa-chart-bar"></i> تفاصيل النقاط</h3>
+                ${barsHTML}
+            </div>
+            <div class="section-card">
+                <h3><i class="fas fa-trophy"></i> ترتيبك</h3>
+                ${rankHTML}
+            </div>
+            <div class="section-card">
+                <h3><i class="fas fa-umbrella-beach"></i> حالة الإجازة</h3>
+                ${vacHTML}
+            </div>
+            <div class="section-card">
+                <h3><i class="fas fa-ticket-alt"></i> التذاكر المستلمة <span style="margin-right:auto;background:rgba(124,58,237,0.15);color:#a78bfa;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700">${data.tickets?.length || 0}</span></h3>
+                ${ticketsHTML}
+            </div>
+        </div>
+    `;
+}
+</script>
+</body>
+</html>

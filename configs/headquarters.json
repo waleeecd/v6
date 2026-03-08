@@ -1,0 +1,36 @@
+{
+    "headquarters": [
+        {
+            "location": "Mount Chiliad",
+            "price": 120000,
+            "image": "https://i.imgur.com/9z6bOp4.png",
+            "storage": 850,
+            "maxWeed": 5,
+            "maxDelivery": 250
+        },
+        {
+            "location": "Elysian Island",
+            "price": 300000,
+            "image": "https://i.imgur.com/nmBR6CC.png",
+            "storage": 1250,
+            "maxWeed": 6,
+            "maxDelivery": 350
+        },
+        {
+            "location": "San Chianski Mountain Range",
+            "price": 458000,
+            "image": "https://i.imgur.com/2MSGXWj.png",
+            "storage": 1450,
+            "maxWeed": 8,
+            "maxDelivery": 450
+        },
+        {
+            "location": "Downtown Vinewood",
+            "price": 538000,
+            "image": "https://i.imgur.com/PxOnXbu.png",
+            "storage": 1850,
+            "maxWeed": 7,
+            "maxDelivery": 550
+        }
+    ]
+}

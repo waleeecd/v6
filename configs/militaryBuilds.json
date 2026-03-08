@@ -1,0 +1,94 @@
+{
+  "builds": [
+    {
+      "name": "قاعدة فورت زانكودو",
+      "price": 750000,
+      "location": "Zancudo",
+      "image": "https://i.imgur.com/G5ukCry.png",
+      "garage": 6,
+      "storage": 20,
+      "type": "military"
+    },
+    {
+      "name": "مركز تفتيش ساندي",
+      "price": 300000,
+      "location": "Sandy Shores",
+      "image": "https://i.imgur.com/RJMja2R.png",
+      "garage": 4,
+      "storage": 15,
+      "type": "military"
+    },
+    {
+      "name": "موقع حراسة بالغابة",
+      "price": 200000,
+      "location": "Paleto Forest",
+      "image": "https://i.imgur.com/4urZj5n.png",
+      "garage": 3,
+      "storage": 13,
+      "type": "military"
+    },
+    {
+      "name": "مقر القيادة - لوس سانتوس",
+      "price": 1000000,
+      "location": "Downtown LS",
+      "image": "https://i.imgur.com/TpirGqn.png",
+      "garage": 10,
+      "storage": 50,
+      "type": "military"
+    },
+    {
+      "name": "محطة الرادار - جبل تشيلياد",
+      "price": 400000,
+      "location": "Mount Chiliad",
+      "image": "https://i.imgur.com/iXosooj.png",
+      "garage": 2,
+      "storage": 15,
+      "type": "military"
+    },
+    {
+      "name": "حظيرة الطيران العسكرية",
+      "price": 850000,
+      "location": "LSIA",
+      "image": "https://i.imgur.com/Ej5ZzD6.png",
+      "garage": 9,
+      "storage": 25,
+      "type": "military"
+    },
+    {
+      "name": "سكن العساكر - الشرق",
+      "price": 250000,
+      "location": "East Vinewood",
+      "image": "https://i.imgur.com/WIwYIUp.png",
+      "garage": 8,
+      "storage": 22,
+      "type": "military"
+    },
+    {
+      "name": "محطة تحكم بحرية",
+      "price": 600000,
+      "location": "Port of LS",
+      "image": "https://i.imgur.com/VBEdt5p.png",
+      "garage": 10,
+      "storage": 20,
+      "type": "military"
+    },
+    {
+      "name": "موقع استطلاع الصحراء",
+      "price": 150000,
+      "location": "Grand Senora Desert",
+      "image": "https://i.imgur.com/0TYLJlh.png",
+      "garage": 5,
+      "storage": 12,
+      "type": "military"
+    },
+    {
+      "name": "ميدان تدريب براڤو",
+      "price": 100000,
+      "location": "Unknown",
+      "image": "https://i.imgur.com/gjQPizI.png",
+      "garage": 1,
+      "storage": 5,
+      "type": "military"
+    }
+  ]
+}

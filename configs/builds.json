@@ -1,0 +1,84 @@
+{
+    "builds": [
+        {
+            "name": "4 Hangman Ave",
+            "price": 250000,
+            "location": "Vinewood Hills",
+            "image": "https://i.imgur.com/G5ukCry.png",
+            "garage": 6,
+            "storage": 17
+        },
+        {
+            "name": "1162 Power Street, Apt 3",
+            "price": 200000,
+            "location": "Hawick",
+            "image": "https://i.imgur.com/RJMja2R.png",
+            "garage": 4,
+            "storage": 15
+        },
+        {
+            "name": "2057 Vespucci Boulevard, Apt 1",
+            "price": 100000,
+            "location": "Little Seoul",
+            "image": "https://i.imgur.com/4urZj5n.png",
+            "garage": 2,
+            "storage": 13
+        },
+        {
+            "name": "Eclipse Towers, Apt 9",
+            "price": 500000,
+            "location": "Rockford Hills",
+            "image": "https://i.imgur.com/TpirGqn.png",
+            "garage": 15,
+            "storage": 50
+        },
+        {
+            "name": "2143 Las Lagunas Boulevard, Apt 9",
+            "price": 120000,
+            "location": "Hawick",
+            "image": "https://i.imgur.com/iXosooj.png",
+            "garage": 2,
+            "storage": 15
+        },
+        {
+            "name": "Tinsel Towers, Apt 45",
+            "price": 340000,
+            "location": "Rockford Hills",
+            "image": "https://i.imgur.com/Ej5ZzD6.png",
+            "garage": 9,
+            "storage": 22
+        },
+        {
+            "name": "3655 Wild Oats Drive",
+            "price": 300000,
+            "location": "Vinewood Hills",
+            "image": "https://i.imgur.com/WIwYIUp.png",
+            "garage": 8,
+            "storage": 25
+        },
+        {
+            "name": "The Royale, Apt 19",
+            "price": 280000,
+            "location": "The Royale, Apt 19",
+            "image": "https://i.imgur.com/VBEdt5p.png",
+            "garage": 10,
+            "storage": 20
+        },
+        {
+            "name": "Del Perro Heights, Apt. 7",
+            "price": 340000,
+            "location": "Del Perro",
+            "image": "https://i.imgur.com/0TYLJlh.png",
+            "garage": 9,
+            "storage": 25
+        },
+        {
+            "name": "Simple Home",
+            "price": 30000,
+            "location": "Unknown",
+            "image": "https://i.imgur.com/gjQPizI.png",
+            "garage": 1,
+            "storage": 4
+        }
+    ]
+}

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>South Side | إدارة السيرفر</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0714;font-family:'Tajawal',sans-serif;color:#dcddde;min-height:100vh}
+.sidebar{position:fixed;top:0;right:0;width:260px;height:100vh;background:rgba(26,16,37,0.95);border-left:1px solid rgba(107,47,160,0.2);padding:24px 16px;display:flex;flex-direction:column;z-index:10}
+.sidebar-logo{text-align:center;padding-bottom:20px;border-bottom:1px solid rgba(107,47,160,0.15);margin-bottom:20px}
+.sidebar-logo h2{color:#fff;font-size:18px;margin-top:8px}
+.sidebar-logo small{color:#7a6895;font-size:12px}
+.user-card{display:flex;align-items:center;gap:10px;padding:12px;background:rgba(71,2,131,0.15);border-radius:12px;margin-bottom:20px}
+.user-card img{width:40px;height:40px;border-radius:50%}
+.user-card .name{color:#e8d5f5;font-size:14px;font-weight:700}
+.user-card .tag{color:#7a6895;font-size:11px}
+.nav a{display:flex;align-items:center;gap:10px;padding:12px 16px;color:#9b8ab5;text-decoration:none;border-radius:10px;margin-bottom:4px;font-size:14px;font-weight:500;transition:all 0.2s}
+.nav a:hover,.nav a.active{background:rgba(71,2,131,0.25);color:#e8d5f5}
+.nav a.active{border-right:3px solid #7c3aed}
+.sidebar-bottom{margin-top:auto}
+.btn-logout{display:block;text-align:center;padding:10px;background:rgba(239,68,68,0.1);color:#ef4444;border-radius:10px;text-decoration:none;font-size:13px;font-weight:700;transition:all 0.2s}
+.btn-logout:hover{background:rgba(239,68,68,0.2)}
+
+.main{margin-right:260px;padding:30px}
+.page-title{font-size:24px;font-weight:800;color:#fff;margin-bottom:24px}
+.page-title span{color:#7c3aed}
+
+/* Overview Cards */
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:30px}
+.overview-card{background:rgba(26,16,37,0.6);border:1px solid rgba(107,47,160,0.15);border-radius:16px;padding:24px;text-align:center;transition:all 0.2s}
+.overview-card:hover{border-color:rgba(124,58,237,0.4);transform:translateY(-2px)}
+.overview-card .icon{font-size:28px;margin-bottom:8px}
+.overview-card .value{font-size:32px;font-weight:800;color:#fff}
+.overview-card .label{font-size:13px;color:#7a6895;margin-top:2px}
+.overview-card.purple{background:linear-gradient(135deg,rgba(71,2,131,0.4),rgba(124,58,237,0.15));border-color:rgba(124,58,237,0.3)}
+.overview-card.purple .value{color:#c084fc}
+
+/* Section */
+.section{background:rgba(26,16,37,0.6);border:1px solid rgba(107,47,160,0.15);border-radius:16px;padding:24px;margin-bottom:20px}
+.section h3{color:#e8d5f5;font-size:16px;font-weight:700;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid rgba(107,47,160,0.1)}
+
+/* Search */
+.search-bar{display:flex;gap:8px;margin-bottom:16px}
+.search-bar input{flex:1;padding:10px 16px;background:rgba(13,7,20,0.6);border:1px solid rgba(107,47,160,0.2);border-radius:10px;color:#e8d5f5;font-family:'Tajawal',sans-serif;font-size:13px;outline:none}
+.search-bar input:focus{border-color:#7c3aed}
+.search-bar input::placeholder{color:#4a3a5e}
+
+/* Table */
+.admin-table{width:100%;border-collapse:collapse}
+.admin-table th{text-align:right;padding:10px 14px;color:#7a6895;font-size:12px;font-weight:500;border-bottom:1px solid rgba(107,47,160,0.1)}
+.admin-table td{padding:10px 14px;font-size:13px;border-bottom:1px solid rgba(107,47,160,0.06)}
+.admin-table tr:hover td{background:rgba(71,2,131,0.08)}
+.rank{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:800}
+.rank.gold{background:rgba(234,179,8,0.15);color:#eab308}
+.rank.silver{background:rgba(163,163,163,0.15);color:#a3a3a3}
+.rank.bronze{background:rgba(217,119,6,0.15);color:#d97706}
+.rank.normal{background:rgba(107,47,160,0.15);color:#9b8ab5}
+.total-cell{color:#c084fc;font-weight:800}
+.vacation-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
+.vacation-dot.on{background:#22c55e}
+.vacation-dot.off{background:#ef4444}
+
+/* Ticket list */
+.ticket-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:rgba(71,2,131,0.1);border-radius:10px;margin-bottom:6px;font-size:13px}
+.ticket-item .id{color:#c084fc;font-weight:700}
+.ticket-item .admin{color:#9b8ab5}
+.no-data{text-align:center;color:#4a3a5e;padding:20px;font-size:14px}
+
+.loading{text-align:center;padding:60px;color:#7a6895}
+.spinner{width:40px;height:40px;border:3px solid rgba(107,47,160,0.2);border-top-color:#7c3aed;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.mobile-header{display:none;position:fixed;top:0;right:0;left:0;height:56px;background:rgba(26,16,37,0.95);border-bottom:1px solid rgba(107,47,160,0.2);z-index:20;padding:0 16px;align-items:center;justify-content:space-between}
+.mobile-header h2{color:#fff;font-size:16px}
+.hamburger{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;display:none}
+@media(max-width:768px){
+.sidebar{transform:translateX(100%);transition:transform 0.3s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-right:0;padding:70px 16px 16px}
+.mobile-header{display:flex}
+.hamburger{display:block}
+.overview-grid{grid-template-columns:repeat(2,1fr)}
+.admin-table{font-size:11px}
+.admin-table th,.admin-table td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<div class="mobile-header">
+    <h2>South Side</h2>
+    <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+</div>
+
+<div class="sidebar">
+    <div class="sidebar-logo">
+        <h2>South Side</h2>
+        <small>Server Owner</small>
+    </div>
+    <div class="user-card">
+        <img src="" alt="" id="userAvatar">
+        <div>
+            <div class="name" id="userName">جاري التحميل...</div>
+            <div class="tag">Server Owner</div>
+        </div>
+    </div>
+    <div class="nav">
+        <a href="/admin">&#128202; لوحتي</a>
+        <a href="/admin/owner" class="active">&#128081; إدارة السيرفر</a>
+    </div>
+    <div class="sidebar-bottom">
+        <a href="/auth/logout" class="btn-logout">&#128682; تسجيل خروج</a>
+    </div>
+</div>
+
+<div class="main">
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        جاري تحميل البيانات...
+    </div>
+
+    <div id="content" style="display:none">
+        <div class="page-title">&#128081; إدارة <span>السيرفر</span></div>
+
+        <div class="overview-grid" id="overviewGrid"></div>
+
+        <div class="section">
+            <h3>&#127942; ترتيب الإداريين</h3>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن إداري بالـ ID...">
+            </div>
+            <div style="overflow-x:auto">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>الإداري</th>
+                            <th>التذاكر</th>
+                            <th>البلاغات</th>
+                            <th>الألعاب</th>
+                            <th>الهويات</th>
+                            <th>التفعيل</th>
+                            <th>أخرى</th>
+                            <th>المجموع</th>
+                            <th>الإجازة</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminsTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>&#127903; التذاكر المستلمة حالياً</h3>
+            <div id="allTickets"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+async function loadData() {
+    try {
+        const [statsRes, adminsRes, ticketsRes, userRes] = await Promise.all([
+            fetch('/api/owner/stats'), fetch('/api/owner/admins'),
+            fetch('/api/owner/tickets'), fetch('/api/user')
+        ]);
+        const stats = await statsRes.json();
+        const adminsData = await adminsRes.json();
+        const tickets = await ticketsRes.json();
+        const user = await userRes.json();
+
+        // User
+        document.getElementById('userAvatar').src = user.avatar;
+        document.getElementById('userName').textContent = user.globalName;
+
+        // Overview
+        const grid = document.getElementById('overviewGrid');
+        const cards = [
+            { icon: '&#128101;', value: stats.totalAdmins, label: 'عدد الإداريين', cls: '' },
+            { icon: '&#11088;', value: stats.totalPoints, label: 'إجمالي النقاط', cls: 'purple' },
+            { icon: '&#128200;', value: stats.avgPoints, label: 'متوسط النقاط', cls: '' },
+            { icon: '&#127903;', value: stats.claimedTickets, label: 'تذاكر مستلمة', cls: '' },
+            { icon: '&#127915;', value: stats.onVacation, label: 'في إجازة', cls: '' }
+        ];
+        grid.innerHTML = cards.map(c => `
+            <div class="overview-card ${c.cls}">
+                <div class="icon">${c.icon}</div>
+                <div class="value">${c.value}</div>
+                <div class="label">${c.label}</div>
+            </div>
+        `).join('');
+
+        // Admins table
+        const tbody = document.getElementById('adminsTable');
+        const admins = adminsData.admins || [];
+        window._admins = admins;
+        renderAdmins(admins);
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            const filtered = window._admins.filter(a => a.userId.includes(q));
+            renderAdmins(filtered);
+        });
+
+        // Tickets
+        const tickDiv = document.getElementById('allTickets');
+        if (tickets.tickets && tickets.tickets.length > 0) {
+            tickDiv.innerHTML = tickets.tickets.map(t =>
+                `<div class="ticket-item"><span class="id">${t.id}</span><span class="admin">&#128100; ${t.user}</span></div>`
+            ).join('');
+        } else {
+            tickDiv.innerHTML = '<div class="no-data">لا توجد تذاكر مستلمة حالياً</div>';
+        }
+
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('content').style.display = 'block';
+    } catch (err) {
+        document.getElementById('loading').innerHTML = '<div style="color:#ef4444">حدث خطأ في تحميل البيانات</div>';
+    }
+}
+
+function renderAdmins(admins) {
+    const tbody = document.getElementById('adminsTable');
+    if (admins.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="no-data">لا توجد بيانات</td></tr>';
+        return;
+    }
+    tbody.innerHTML = admins.map((a, i) => {
+        const p = a.points || {};
+        const games = (p.start_game || 0) + (p.join_game || 0) + (p.assistant_game || 0);
+        const rankCls = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : 'normal';
+        const vacOn = a.vacation?.active;
+        return `<tr>
+            <td><span class="rank ${rankCls}">${i + 1}</span></td>
+            <td>${a.userId}</td>
+            <td>${p.take_ticket || 0}</td>
+            <td>${p.take_report || 0}</td>
+            <td>${games}</td>
+            <td>${p.id || 0}</td>
+            <td>${p.tf3el || 0}</td>
+            <td>${(p.others || 0) + (p.hire || 0) + (p.gmc || 0)}</td>
+            <td class="total-cell">${a.total}</td>
+            <td><span class="vacation-dot ${vacOn ? 'on' : 'off'}"></span>${vacOn ? 'نعم' : 'لا'}</td>
+        </tr>`;
+    }).join('');
+}
+
+loadData();
+</script>
+</body>
+</html>

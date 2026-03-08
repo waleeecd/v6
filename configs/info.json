@@ -1,0 +1,46 @@
+{
+    "guildID": "872243913279299584",
+    "prefix": "-",
+    "roles": {
+        "activate":"1365464138549297192",
+        "code0": "1352704653216841748",
+        "support": "1365464138549297192",
+        "high_management": "1365464094672420884",
+        "complaint": "1365464119314088047",
+        "add_items": "1365464202646524045",
+        "store": "1352712513225101462",
+        "developing_problem": "1352697816962830338",
+        "clamb": "1365464288487149608"
+    },
+    "logs": {
+        "ticket": "1365466810916540456",
+        "inv": "1365693834603925556",
+        "clamb": "1365693494059860128"
+    },
+    "categories": {
+        "activate":"1365464866944712796",
+        "support": "1365464554565271706",
+        "high_management": "1374369858267123844",
+        "complaint": "1374369959475413102",
+        "add_items": "1374363635526144091",
+        "developing_problem": "1352667240230813756",
+        "store": "1352667241417539748"
+    },
+    "lineImage": "https://i.imgur.com/hj0oVeE.png",
+    "clambAdmin": [
+        "1309606973330952303",
+        "1309606973330952303",
+        "1309606973330952303"
+    ],
+    "magic_images": [
+        "https://i.imgur.com/QmuiJCR.gif",
+        "https://i.imgur.com/0yGUfnY.gif"
+    ],
+    "hospital_image": "https://i.imgur.com/7qZ3nwu.gif",
+    "maxJoins": 30,
+    "baseUrl": "https://south-side-hassem-production.up.railway.app",
+    "dashboard": {
+        "adminRole": "1365464138549297192",
+        "ownerRole": "1365464094672420884"
+    }
+}

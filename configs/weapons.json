@@ -1,0 +1,90 @@
+{
+    "1": [
+        {
+            "name": "Vintage Pistol",
+            "الالمنيوم": 250,
+            "حديد": 370,
+            "بارود": 300,
+            "بلاستيك": 290,
+            "emoji": "<:vintage_pistol:1381376721818882179>",
+            "image": "https://i.imgur.com/3abRbrg.png",
+            "money": 60000,
+            "mafia": 10
+        }
+    ],
+    "2": [
+        {
+            "name": "SNS Pistol",
+            "الالمنيوم": 450,
+            "حديد": 400,
+            "بارود": 300,
+            "بلاستيك": 500,
+            "emoji": "<:sns_pistol:1381381075774738523>",
+            "image": "https://i.imgur.com/WFCwldj.png",
+            "money": 78000,
+            "mafia": 20
+        }
+    ],
+    "3": [
+        {
+            "name": "Pistol",
+            "الالمنيوم": 450,
+            "حديد": 500,
+            "بارود": 470,
+            "بلاستيك": 450,
+            "emoji": "<:pistol:1381391766141272156>",
+            "image": "https://i.imgur.com/wWC7mJA.png",
+            "money": 115000,
+            "mafia": 29
+        }
+    ],
+    "4": [
+        {
+            "name": "Combat Pistol",
+            "الالمنيوم": 600,
+            "حديد": 590,
+            "بارود": 600,
+            "بلاستيك": 720,
+            "emoji": "<:combat_pistol:1381385373107880057>",
+            "image": "https://i.imgur.com/lNOIgDD.png",
+            "money": 140000,
+            "mafia": 34
+        },
+        {
+            "name": "Heavy Pistol",
+            "الالمنيوم": 700,
+            "حديد": 1000,
+            "بارود": 590,
+            "بلاستيك": 780,
+            "emoji": "<:heavy_pistol:1381380996007592069>",
+            "image": "https://i.imgur.com/s991BcD.png",
+            "money": 180000,
+            "mafia": 41
+        }
+    ],
+    "5": [
+        {
+            "name": "Pistol.mk2",
+            "الالمنيوم": 1200,
+            "حديد": 900,
+            "بارود": 800,
+            "بلاستيك": 700,
+            "emoji": "<:pistol_mk2:1381380972469157998>",
+            "image": "https://i.imgur.com/6bXyH3J.png",
+            "money": 190000,
+            "mafia": 50
+        },
+        {
+            "name": "Pistol.50",
+            "الالمنيوم": 1600,
+            "حديد": 2000,
+            "بارود": 999,
+            "بلاستيك": 890,
+            "emoji": "<:pistol_50:1381381038093369385>",
+            "image": "https://i.imgur.com/kKM9V8D.png",
+            "money": 210000,
+            "mafia": 53
+        }
+    ]
+}
+

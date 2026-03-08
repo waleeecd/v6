@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Side - أفضل سيرفر حياة واقعية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" as="script">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-overlay">
+        <div class="loading-container">
+            <img src="Logo.png" alt="Loading Logo" class="loading-logo">
+            <div class="loading-progress-bar">
+                <div id="loading-progress" class="loading-progress"></div>
+            </div>
+            <div id="loading-text">جاري التحميل...</div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="Logo.png" alt="South Side Logo" class="logo-img">
+                    <span class="logo-text">South Side</span>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">حولنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#features" class="nav-link">المميزات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#founders" class="nav-link">المؤسسين</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#tiktok" class="nav-link">تيك توك</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#activation" class="nav-link">التفعيل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#discord" class="nav-link">ديسكورد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/player/lookup" class="nav-link nav-player-btn"><i class="fas fa-gamepad"></i> استعلام لاعب</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/admin/lookup" class="nav-link nav-lookup-btn"><i class="fas fa-search"></i> استعلام إداري</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/auth/login" class="nav-link nav-admin-btn"><i class="fas fa-lock"></i> لوحة الإدارة</a>
+                    </li>
+                </ul>
+                <div class="internet-status">
+                    <div class="status-dot"></div>
+                    <span class="status-text"></span>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <img src="Banner.png" alt="South Side Banner" class="hero-banner">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-main">South Side</span>
+                    <span class="title-sub">أفضل سيرفر حياة واقعية</span>
+                </h1>
+                <p class="hero-description">
+                    انضم إلى أقوى سيرفر حياة واقعية على سوني بلايستيشن
+                    <br>
+                    تجربة فريدة ومميزة تنتظرك
+                </p>
+                <div class="hero-buttons">
+                    <a href="#discord" class="btn btn-primary">
+                        <i class="fab fa-discord"></i>
+                        انضم الآن
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        اعرف المزيد
+                    </a>
+                </div>
+            </div>
+            <div class="hero-stats-container">
+                <div id="server-status" class="stat-item">
+                     <span class="status-light"></span>
+                     <span><span id="player-count">...</span> متصلين بدسكورد</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-users"></i>
+                    <span><span class="stat-number">500</span>+ عضو نشط</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">من نحن؟</h2>
+                <p class="section-subtitle">مجتمع لاعبين شغوفين بالحياة الواقعية</p>
+            </div>
+            <div class="about-content-new">
+                <div class="about-image-new">
+                    <img src="about-image.jpg" alt="About South Side">
+                </div>
+                <div class="about-text-new">
+                    <h3>مرحباً بك في South Side</h3>
+                    <p>نحن أكثر من مجرد سيرفر، نحن مجتمع متكامل يجمعنا الشغف بتقديم أفضل تجربة حياة واقعية. في South Side، كل يوم هو مغامرة جديدة، وكل قرار تتخذه يحدد مصيرك.</p>
+                    <div class="about-goals">
+                        <div class="goal-item">
+                            <i class="fas fa-fist-raised"></i>
+                            <h4>بيئة لعب تنافسية</h4>
+                            <p>نوفر بيئة لعب عادلة وتنافسية تشجع على الإبداع والتميز.</p>
+                        </div>
+                        <div class="goal-item">
+                            <i class="fas fa-users-cog"></i>
+                            <h4>إدارة متفاعلة</h4>
+                            <p>فريق إدارة متواجد دائماً للاستماع لاقتراحاتكم وحل مشاكلكم.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">لماذا South Side هو خيارك الأفضل؟</h2>
+                <p class="section-subtitle">نقدم لك تجربة لعب لم يسبق لها مثيل</p>
+            </div>
+            <div class="features-grid-new">
+                <div class="feature-card-new">
+                    <div class="feature-icon-new"><i class="fas fa-cogs"></i></div>
+                    <h3>أنظمة مبتكرة</h3>
+                    <p>أنظمة حصرية ومبتكرة تضيف عمقاً للعبة وتجعل تجربتك فريدة.</p>
+                </div>
+                <div class="feature-card-new">
+                    <div class="feature-icon-new"><i class="fas fa-briefcase"></i></div>
+                    <h3>اقتصاد واقعي</h3>
+                    <p>نظام اقتصادي متوازن يحاكي الواقع ويجعل لكل دولار قيمة.</p>
+                </div>
+                <div class="feature-card-new">
+                    <div class="feature-icon-new"><i class="fas fa-user-shield"></i></div>
+                    <h3>حماية قوية</h3>
+                    <p>أنظمة حماية متطورة تضمن بيئة لعب آمنة وعادلة للجميع.</p>
+                </div>
+                <div class="feature-card-new">
+                    <div class="feature-icon-new"><i class="fas fa-car"></i></div>
+                    <h3>مركبات حصرية</h3>
+                    <p>تشكيلة واسعة من المركبات الحصرية التي لن تجدها في أي مكان آخر.</p>
+                </div>
+                <div class="feature-card-new">
+                    <div class="feature-icon-new"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>فعاليات مستمرة</h3>
+                    <p>فعاليات وأحداث متنوعة ومستمرة على مدار الساعة مع جوائز قيمة.</p>
+                </div>
+                <div class="feature-card-new">
+                    <div class="feature-icon-new"><i class="fas fa-users"></i></div>
+                    <h3>مجتمع متفاعل</h3>
+                    <p>مجتمع لاعبين كبير ومتفاعل يرحب بالجميع ويساعد على الاندماج.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founders Section -->
+    <section id="founders" class="founders">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">المؤسسين</h2>
+                <p class="section-subtitle">القادة وراء نجاح South Side</p>
+            </div>
+            <div class="founders-grid">
+                <div class="founder-card">
+                    <div class="founder-image">
+                        <img src="founder1.jpg" alt="Founder 1">
+                    </div>
+                    <div class="founder-info">
+                        <h3>HOSSAM</h3>
+                        <p>المؤسس والمطور الرئيسي</p>
+                        <a href="#" class="founder-social" data-discord-id="1260498471119486986">
+                            <i class="fab fa-discord"></i>
+                            <span>_hs6</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-image">
+                        <img src="founder2.jpg" alt="Founder 2">
+                    </div>
+                    <div class="founder-info">
+                        <h3>ABU SAEED</h3>
+                        <p>المسؤول الفعاليات وشؤن ادارة</p>
+                        <a href="#" class="founder-social" data-discord-id="173864449403256832">
+                            <i class="fab fa-discord"></i>
+                            <span>11m9</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-image">
+                        <img src="founder3.jpg" alt="Founder 3">
+                    </div>
+                    <div class="founder-info">
+                        <h3>ABU AMEN</h3>
+                        <p> المسؤول البرمجة وشؤن السيرفر</p>
+                        <a href="#" class="founder-social" data-discord-id="763485324726501408">
+                            <i class="fab fa-discord"></i>
+                            <span>5_rb</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TikTok Section -->
+    <section id="tiktok" class="tiktok">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">أبرز اللقطات</h2>
+                <p class="section-subtitle">شاهد مغامرات لاعبينا على تيك توك</p>
+            </div>
+            <div class="tiktok-grid">
+                <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@southside_se3/video/7544020255849319701" data-video-id="7544020255849319701" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@southside_se3" href="https://www.tiktok.com/@southside_se3?refer=embed">@southside_se3</a> المقطع المثبت شرح كيف تدخلون حياكم🤩🔥. <a title="fpy" target="_blank" href="https://www.tiktok.com/tag/fpy?refer=embed">#fpy</a> <a title="foryou" target="_blank" href="https://www.tiktok.com/tag/foryou?refer=embed">#foryou</a> <a title="قراند" target="_blank" href="https://www.tiktok.com/tag/%D9%82%D8%B1%D8%A7%D9%86%D8%AF?refer=embed">#قراند</a> <a title="gta5" target="_blank" href="https://www.tiktok.com/tag/gta5?refer=embed">#gta5</a> <a title="ساوث_سايد_rp" target="_blank" href="https://www.tiktok.com/tag/%D8%B3%D8%A7%D9%88%D8%AB_%D8%B3%D8%A7%D9%8A%D8%AF_rp?refer=embed">#ساوث_سايد_RP</a> <a target="_blank" title="♬ الصوت الأصلي - South Side PS4-PS5 RP" href="https://www.tiktok.com/music/الصوت-الأصلي-7544020286019603216?refer=embed">♬ الصوت الأصلي - South Side PS4-PS5 RP</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+                <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@southside_se3/video/7512145361352396040" data-video-id="7512145361352396040" style="max-width: 605px;min-width: 325px;" > <section> <a target="_blank" title="@southside_se3" href="https://www.tiktok.com/@southside_se3?refer=embed">@southside_se3</a> رابط السيرفر في التعليقات حياكم🔥🤩. <a title="fpy" target="_blank" href="https://www.tiktok.com/tag/fpy?refer=embed">#fpy</a> <a title="foryou" target="_blank" href="https://www.tiktok.com/tag/foryou?refer=embed">#foryou</a> <a title="قراند" target="_blank" href="https://www.tiktok.com/tag/%D9%82%D8%B1%D8%A7%D9%86%D8%AF?refer=embed">#قراند</a> <a title="gta5" target="_blank" href="https://www.tiktok.com/tag/gta5?refer=embed">#gta5</a> <a target="_blank" title="♬ الصوت الأصلي - South Side PS4-PS5 RP" href="https://www.tiktok.com/music/الصوت-الأصلي-7512145424308882192?refer=embed">♬ الصوت الأصلي - South Side PS4-PS5 RP</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+               
+            </div>
+            <div class="tiktok-profile">
+                <a href="https://www.tiktok.com/@southside_se3" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                    تابعنا على تيك توك
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activation Section -->
+    <section id="activation" class="activation">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">طريقة التفعيل</h2>
+                <p class="section-subtitle">خطوات بسيطة لبدء مغامرتك</p>
+            </div>
+            <div class="activation-steps">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>انضم للديسكورد</h3>
+                    <p>انضم لسيرفر الديسكورد الخاص بنا وتابع آخر الأخبار والقوانين.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>اقرأ القوانين</h3>
+                    <p>تأكد من قراءة القوانين جيداً لتجنب أي مشاكل داخل السيرفر.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>قدم على التفعيل</h3>
+                    <p>توجه إلى رومات التقديم واملأ النموذج بالمعلومات المطلوبة.</p>
+                </div>
+                <div class="step-arrow">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+                <div class="step">
+                    <div class="step-icon">4</div>
+                    <h3>ابدأ اللعب</h3>
+                    <p>بعد قبول تفعيلك، يمكنك الدخول للسيرفر والاستمتاع باللعب.</p>
+                </div>
+            </div>
+           <div class="activation-video-container">
+                <div class="section-header">
+                    <h2 class="section-title">شرح بالفيديو</h2>
+                    <p class="section-subtitle">شاهد الفيديو لمعرفة الخطوات بالتفصيل</p>
+                </div>
+                <div class="activation-video">
+                    <video controls src="fpy_foryou_gta5.mp4"></video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="discord" class="discord">
+        <div class="container">
+            <div class="discord-content">
+                <div class="discord-text">
+                    <h2>انضم إلى مجتمعنا</h2>
+                    <p>تواصل مع اللاعبين الآخرين واحصل على آخر الأخبار والتحديثات</p>
+                    <a href="https://discord.gg/SE3" class="discord-btn" target="_blank">
+                        <i class="fab fa-discord"></i>
+                        Discord.gg/SE3
+                    </a>
+                </div>
+                <div class="discord-logo">
+                    <i class="fab fa-discord"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <img src="Logo.png" alt="South Side Logo" class="footer-logo-img">
+                    <p>مجتمع حياة واقعية فريد من نوعه، مصمم لتقديم أفضل تجربة لعب على بلايستيشن.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">حولنا</a></li>
+                        <li><a href="#features">المميزات</a></li>
+                        <li><a href="#discord">ديسكورد</a></li>
+                        <li><a href="/player/lookup">استعلام لاعب</a></li>
+                        <li><a href="/admin/lookup">استعلام إداري</a></li>
+                        <li><a href="/auth/login">لوحة الإدارة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social-section">
+                    <h4>تابعنا</h4>
+                    <div class="footer-social-icons">
+                        <a href="https://discord.gg/SE3" target="_blank" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                        <a href="https://www.tiktok.com/@southside_se3" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copyright">&copy; 2025 South Side. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="improved-script.js"></script>
+    <script src="simple-effects.js"></script>
+</body>
+</html>

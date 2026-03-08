@@ -1,0 +1,11 @@
+{
+  "بقالة": {
+    "requirements": [
+      { "name": "سكين", "amount": 1 }
+    ],
+    "reward": {
+      "item": "دريل",
+      "amount": 1
+    }
+  }
+}
