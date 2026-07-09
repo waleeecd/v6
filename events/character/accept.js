@@ -1,7 +1,8 @@
 const Discord = require('discord.js')
     , guildBase = require('../../Database/guildBase')
     , userBase = require('../../Database/userBase')
-    , { addPoint } = require("../../configs/functions");
+    , { addPoint } = require("../../configs/functions")
+    , { baseUrl } = require("../../configs/info.json");
 
 module.exports = {
     name: `interactionCreate`,
@@ -80,7 +81,9 @@ module.exports = {
 
 <:emoji_215:1366865818775851139> - Birth Place | ${characterData.id.place}
 
-<:emoji_214:1366865738094215198> - ID Number | ${id_number}**`);
+<:emoji_214:1366865738094215198> - ID Number | ${id_number}
+
+<:emoji_215:1366865818775851139> - تـم إنـشـاء جـوالـك الـخـاص — افـتـحـه مـن الـزر تـحـت 📱**`);
 
             let row2 = new Discord.ActionRowBuilder().addComponents(
                 new Discord.ButtonBuilder()
@@ -93,7 +96,13 @@ module.exports = {
                     .setStyle(Discord.ButtonStyle.Link)
                     .setURL("https://discord.com/channels/872243913279299584/1446604122240450710")
                     .setEmoji("<:South_Side:1369372298959654924>")
-                    .setLabel("Rules")
+                    .setLabel("Rules"),
+
+                new Discord.ButtonBuilder()
+                    .setStyle(Discord.ButtonStyle.Link)
+                    .setURL(`${baseUrl}/phone/${characterIndex + 1}`)
+                    .setEmoji("📱")
+                    .setLabel(`هاتف الشخصية ${characterIndex + 1}`)
             )
 
             characterData.id.accepted = true

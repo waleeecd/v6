@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>هاتفي | South Side</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+    body {
+        background: radial-gradient(circle at 30% 20%, #2a1245 0%, #0d0518 60%, #05020a 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        color: #fff;
+    }
+    .phone {
+        width: 100%;
+        max-width: 400px;
+        min-height: 92vh;
+        background: linear-gradient(160deg, #150a26 0%, #0c0517 100%);
+        border: 1px solid rgba(147, 51, 234, .25);
+        border-radius: 42px;
+        box-shadow: 0 0 60px rgba(120, 40, 200, .25), inset 0 0 40px rgba(90, 30, 160, .08);
+        padding: 22px 18px 26px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+    }
+    .statusbar { display: flex; justify-content: space-between; font-size: 12px; color: #cbb6e8; padding: 0 10px 14px; }
+    .header { text-align: center; margin-bottom: 18px; }
+    .header .avatar { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #9333ea; box-shadow: 0 0 18px rgba(147,51,234,.5); }
+    .header h2 { font-size: 17px; margin-top: 8px; }
+    .header p { font-size: 12px; color: #a78bda; margin-top: 2px; }
+    .clock { text-align: center; font-size: 34px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
+    .date { text-align: center; font-size: 12px; color: #a78bda; margin-bottom: 20px; }
+
+    .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 0 6px; }
+    .app {
+        background: rgba(255,255,255,.045);
+        border: 1px solid rgba(147,51,234,.18);
+        border-radius: 20px;
+        padding: 16px 6px 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform .15s, background .15s, box-shadow .15s;
+    }
+    .app:hover { transform: translateY(-3px); background: rgba(147,51,234,.14); box-shadow: 0 6px 18px rgba(147,51,234,.25); }
+    .app .icon { font-size: 30px; display: block; margin-bottom: 8px; }
+    .app .label { font-size: 12.5px; color: #e6dcf7; }
+
+    .view { display: none; flex: 1; animation: fadeUp .25s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+    .view-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .view-header h3 { font-size: 16px; color: #d8c6f5; }
+    .back {
+        background: rgba(255,255,255,.07); border: 1px solid rgba(147,51,234,.25);
+        color: #fff; border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 16px;
+    }
+
+    .id-card {
+        background: linear-gradient(135deg, rgba(71,2,131,.55), rgba(30,10,55,.75));
+        border: 1px solid rgba(168,85,247,.35);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 8px 28px rgba(0,0,0,.45);
+    }
+    .id-card .id-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .id-card .id-top img { width: 58px; height: 58px; border-radius: 14px; border: 1px solid rgba(168,85,247,.5); }
+    .id-card .id-top .name { font-size: 17px; font-weight: 700; }
+    .id-card .id-top .job { font-size: 12px; color: #c4a7ec; margin-top: 3px; }
+    .id-row { display: flex; justify-content: space-between; padding: 9px 4px; border-bottom: 1px dashed rgba(168,85,247,.18); font-size: 13.5px; }
+    .id-row:last-child { border-bottom: none; }
+    .id-row .k { color: #a78bda; }
+    .id-row .v { font-weight: 600; }
+
+    .money-card {
+        display: flex; gap: 12px; margin-bottom: 14px;
+    }
+    .money-card .box {
+        flex: 1; background: rgba(255,255,255,.05); border: 1px solid rgba(52,211,153,.25);
+        border-radius: 16px; padding: 14px; text-align: center;
+    }
+    .money-card .box .amount { font-size: 18px; font-weight: 700; color: #34d399; margin-top: 4px; }
+    .money-card .box .t { font-size: 12px; color: #a78bda; }
+
+    .list-item {
+        background: rgba(255,255,255,.05); border: 1px solid rgba(147,51,234,.15);
+        border-radius: 14px; padding: 12px 14px; margin-bottom: 9px;
+        display: flex; justify-content: space-between; align-items: center; font-size: 13.5px;
+    }
+    .list-item .qty { color: #a78bda; font-size: 12px; }
+    .empty { text-align: center; color: #7c6a9c; padding: 40px 0; font-size: 13.5px; }
+
+    .char-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .char-tab {
+        background: rgba(255,255,255,.06); border: 1px solid rgba(147,51,234,.25);
+        color: #d8c6f5; border-radius: 20px; padding: 6px 14px; font-size: 12px; cursor: pointer;
+    }
+    .char-tab.active { background: linear-gradient(90deg, #7c3aed, #c026d3); color: #fff; border-color: transparent; }
+
+    .badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-top: 6px; }
+    .badge.ok { background: rgba(52,211,153,.15); color: #34d399; }
+    .badge.no { background: rgba(248,113,113,.15); color: #f87171; }
+
+    .center-msg { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 14px; }
+    .center-msg .big { font-size: 46px; }
+    .center-msg p { color: #a78bda; font-size: 14px; line-height: 1.8; }
+
+    .homebar { width: 120px; height: 5px; background: rgba(255,255,255,.25); border-radius: 3px; margin: 18px auto 0; }
+    .loader { border: 3px solid rgba(147,51,234,.2); border-top-color: #9333ea; border-radius: 50%; width: 38px; height: 38px; animation: spin 1s linear infinite; margin: 0 auto; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<div class="phone">
+    <div class="statusbar"><span id="clock-sm"></span><span>📶 🔋</span></div>
+
+    <!-- الشاشة الرئيسية -->
+    <div class="view active" id="view-home">
+        <div class="header">
+            <img class="avatar" id="user-avatar" src="" alt="">
+            <h2 id="user-name">...</h2>
+            <p>South Side — هاتف المواطن</p>
+        </div>
+        <div class="clock" id="clock"></div>
+        <div class="date" id="date"></div>
+        <div id="home-content"><div class="loader"></div></div>
+    </div>
+
+    <!-- الهوية -->
+    <div class="view" id="view-identity">
+        <div class="view-header"><h3>🪪 هويتي</h3><button class="back" onclick="go('home')">←</button></div>
+        <div id="identity-content"></div>
+    </div>
+
+    <!-- البنك -->
+    <div class="view" id="view-bank">
+        <div class="view-header"><h3>🏦 البنك</h3><button class="back" onclick="go('home')">←</button></div>
+        <div id="bank-content"></div>
+    </div>
+
+    <!-- السيارات -->
+    <div class="view" id="view-cars">
+        <div class="view-header"><h3>🚗 سياراتي</h3><button class="back" onclick="go('home')">←</button></div>
+        <div id="cars-content"></div>
+    </div>
+
+    <!-- الحقيبة -->
+    <div class="view" id="view-inv">
+        <div class="view-header"><h3>🎒 حقيبتي</h3><button class="back" onclick="go('home')">←</button></div>
+        <div id="inv-content"></div>
+    </div>
+
+    <!-- العقارات -->
+    <div class="view" id="view-builds">
+        <div class="view-header"><h3>🏠 عقاراتي</h3><button class="back" onclick="go('home')">←</button></div>
+        <div id="builds-content"></div>
+    </div>
+
+    <div class="homebar"></div>
+</div>
+
+<script>
+let DATA = null;
+let charIndex = 0;
+
+function tick() {
+    const now = new Date();
+    const t = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('clock').textContent = t;
+    document.getElementById('clock-sm').textContent = t;
+    document.getElementById('date').textContent = now.toLocaleDateString('ar-SA', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+tick(); setInterval(tick, 15000);
+
+function go(view) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + view).classList.add('active');
+    if (view !== 'home') render(view);
+}
+
+function char() { return DATA.characters[charIndex]; }
+function money(n) { return '$ ' + Number(n || 0).toLocaleString('en-US'); }
+
+function charTabs(target) {
+    if (DATA.characters.length <= 1) return '';
+    return '<div class="char-tabs">' + DATA.characters.map((c, i) =>
+        `<button class="char-tab ${i === charIndex ? 'active' : ''}" onclick="charIndex=${i};render('${target}')">${(c.id.first || 'شخصية') + ' ' + (c.id.last || (i + 1))}</button>`
+    ).join('') + '</div>';
+}
+
+function render(view) {
+    const c = char();
+    if (view === 'identity') {
+        const accepted = c.id.accepted;
+        document.getElementById('identity-content').innerHTML = charTabs('identity') + `
+        <div class="id-card">
+            <div class="id-top">
+                <img src="${DATA.user.avatar}" alt="">
+                <div>
+                    <div class="name">${c.id.first || '—'} ${c.id.last || ''}</div>
+                    <div class="job">${jobName(c.id.job)}</div>
+                    <span class="badge ${accepted ? 'ok' : 'no'}">${accepted ? '✔ هوية معتمدة' : '⏳ بانتظار الاعتماد'}</span>
+                </div>
+            </div>
+            <div class="id-row"><span class="k">رقم الهوية</span><span class="v">${c.id.number || '—'}</span></div>
+            <div class="id-row"><span class="k">تاريخ الميلاد</span><span class="v">${c.id.date || '—'}</span></div>
+            <div class="id-row"><span class="k">مكان الميلاد</span><span class="v">${c.id.place || '—'}</span></div>
+            <div class="id-row"><span class="k">الجنس</span><span class="v">${c.id.gender || '—'}</span></div>
+            <div class="id-row"><span class="k">تويتر</span><span class="v">${c.twitter ? '@' + c.twitter : '—'}</span></div>
+        </div>`;
+    }
+    if (view === 'bank') {
+        document.getElementById('bank-content').innerHTML = charTabs('bank') + `
+        <div class="money-card">
+            <div class="box"><div class="t">💵 الكاش</div><div class="amount">${money(c.cash)}</div></div>
+            <div class="box"><div class="t">🏦 البنك</div><div class="amount">${money(c.bank)}</div></div>
+        </div>
+        <div class="money-card">
+            <div class="box"><div class="t">المجموع الكلي</div><div class="amount">${money((c.cash || 0) + (c.bank || 0))}</div></div>
+        </div>`;
+    }
+    if (view === 'cars') {
+        document.getElementById('cars-content').innerHTML = charTabs('cars') + (c.cars.length
+            ? c.cars.map(v => `<div class="list-item"><span>🚗 ${v.name || v}</span>${c.clamped ? '<span class="qty">🔒 مكلبش</span>' : ''}</div>`).join('')
+            : '<div class="empty">لا تملك أي سيارة حالياً</div>');
+    }
+    if (view === 'inv') {
+        document.getElementById('inv-content').innerHTML = charTabs('inv') + (c.inv.length
+            ? c.inv.map(i => `<div class="list-item"><span>📦 ${i.name}</span><span class="qty">x${i.quantity || 1}</span></div>`).join('')
+            : '<div class="empty">حقيبتك فارغة</div>');
+    }
+    if (view === 'builds') {
+        document.getElementById('builds-content').innerHTML = charTabs('builds') + (c.builds.length
+            ? c.builds.map(b => `<div class="list-item"><span>🏠 ${b.name || b}</span></div>`).join('')
+            : '<div class="empty">لا تملك أي عقار حالياً</div>');
+    }
+}
+
+function jobName(job) {
+    const jobs = { citizen: '👤 مواطن', police: '👮 شرطي', paramedic: '🚑 مسعف' };
+    return jobs[job] || job || 'مواطن';
+}
+
+async function init() {
+    try {
+        const res = await fetch('/api/phone/me');
+        if (res.status === 401) return location.href = '/auth/login?redirect=' + encodeURIComponent(location.pathname);
+        DATA = await res.json();
+
+        document.getElementById('user-avatar').src = DATA.user.avatar;
+        document.getElementById('user-name').textContent = DATA.user.globalName;
+
+        if (!DATA.found) {
+            document.getElementById('home-content').innerHTML = `
+            <div class="center-msg">
+                <div class="big">🪪</div>
+                <p>ما عندك شخصية مسجلة بعد!<br>روح للديسكورد وسجّل هويتك من قسم الشخصيات أولاً.</p>
+            </div>`;
+            return;
+        }
+
+        // /phone/1 → الشخصية الأولى، /phone/2 → الثانية... و /phone → الشخصية المسجل دخول بها
+        const urlChar = location.pathname.match(/^\/phone\/([1-4])$/);
+        if (urlChar && DATA.characters[parseInt(urlChar[1]) - 1]) {
+            charIndex = parseInt(urlChar[1]) - 1;
+        } else {
+            charIndex = DATA.activeCharacter && DATA.characters[DATA.activeCharacter] ? DATA.activeCharacter : 0;
+        }
+        const c = char();
+        document.getElementById('user-name').textContent = (c.id.first || DATA.user.globalName) + ' ' + (c.id.last || '');
+
+        document.getElementById('home-content').innerHTML = `
+        <div class="apps">
+            <div class="app" onclick="go('identity')"><span class="icon">🪪</span><span class="label">هويتي</span></div>
+            <div class="app" onclick="go('bank')"><span class="icon">🏦</span><span class="label">البنك</span></div>
+            <div class="app" onclick="go('cars')"><span class="icon">🚗</span><span class="label">سياراتي</span></div>
+            <div class="app" onclick="go('inv')"><span class="icon">🎒</span><span class="label">حقيبتي</span></div>
+            <div class="app" onclick="go('builds')"><span class="icon">🏠</span><span class="label">عقاراتي</span></div>
+            <div class="app" onclick="location.href='/auth/logout'"><span class="icon">🚪</span><span class="label">خروج</span></div>
+        </div>
+        <p style="text-align:center;color:#7c6a9c;font-size:12px;margin-top:18px">${DATA.inGame ? '✅ مسجل دخول بالشخصية ' + (DATA.activeCharacter + 1) : 'أنت غير مسجل دخول في القيم حالياً'} — تعرض بيانات الشخصية ${charIndex + 1}</p>`;
+    } catch (e) {
+        document.getElementById('home-content').innerHTML = '<div class="empty">صار خطأ، حاول تحدث الصفحة</div>';
+    }
+}
+init();
+</script>
+</body>
+</html>

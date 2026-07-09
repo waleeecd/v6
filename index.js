@@ -15,7 +15,7 @@ app.use(express.json());
 // Dashboard Routes
 const authRoutes = require('./dashboard/routes/auth');
 const apiRoutes = require('./dashboard/routes/api');
-const { requireAdmin, requireOwner } = require('./dashboard/middleware/auth');
+const { requireLogin, requireAdmin, requireOwner } = require('./dashboard/middleware/auth');
 
 app.use('/auth', authRoutes);
 app.use('/api', apiRoutes);
@@ -24,6 +24,15 @@ app.use('/api', apiRoutes);
 app.use('/', express.static(path.join(__dirname, 'decl-main131')));
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'decl-main131', 'index.html'));
+});
+
+// هاتف العضو — يدخل ويطلع هويته على طول
+app.get('/phone', requireLogin, (req, res) => {
+    res.sendFile(path.join(__dirname, 'dashboard', 'pages', 'phone.html'));
+});
+// رابط مخصص لكل شخصية (1 - 4)
+app.get('/phone/:char([1-4])', requireLogin, (req, res) => {
+    res.sendFile(path.join(__dirname, 'dashboard', 'pages', 'phone.html'));
 });
 
 // Dashboard Pages

@@ -8,6 +8,9 @@ const REDIRECT_URI = `${baseUrl}/auth/callback`;
 const SCOPES = 'identify guilds.members.read';
 
 router.get('/login', (req, res) => {
+    if (req.query.redirect && req.query.redirect.startsWith('/')) {
+        req.session.returnTo = req.query.redirect;
+    }
     const url = `https://discord.com/api/oauth2/authorize?client_id=${CLIENT_ID}&redirect_uri=${encodeURIComponent(REDIRECT_URI)}&response_type=code&scope=${encodeURIComponent(SCOPES)}`;
     res.redirect(url);
 });
@@ -49,7 +52,9 @@ router.get('/callback', async (req, res) => {
             accessToken: tokenData.access_token
         };
 
-        res.redirect('/admin');
+        const returnTo = req.session.returnTo || '/admin';
+        delete req.session.returnTo;
+        res.redirect(returnTo);
     } catch (err) {
         console.error('OAuth2 Error:', err);
         res.redirect('/auth/login');

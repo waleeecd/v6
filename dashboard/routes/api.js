@@ -3,7 +3,51 @@ const router = express.Router();
 const userBase = require('../../Database/userBase');
 const guildBase = require('../../Database/guildBase');
 const { guildID } = require('../../configs/info.json');
-const { requireAdmin, requireOwner } = require('../middleware/auth');
+const { requireLogin, requireAdmin, requireOwner } = require('../middleware/auth');
+
+// بيانات هاتف العضو المسجل (هويته وشخصياته)
+router.get('/phone/me', requireLogin, async (req, res) => {
+    try {
+        const userId = req.session.user.id;
+        const db = await userBase.findOne({ guild: guildID, user: userId });
+        if (!db || !db.characters || db.characters.length === 0) {
+            return res.json({ found: false, user: req.session.user });
+        }
+
+        // الشخصية النشطة = الشخصية المسجل دخول بها في القيم
+        const guild = await guildBase.findOne({ guild: guildID });
+        const join = guild?.joins?.find(j => j.user === userId);
+
+        const characters = db.characters.map(c => {
+            const char = c.toObject ? c.toObject() : c;
+            return {
+                cash: char.cash || 0,
+                bank: char.bank || 0,
+                id: char.id || {},
+                cars: char.cars || [],
+                builds: char.builds || [],
+                inv: (char.inv || []).map(item => {
+                    if (typeof item === 'string') return { name: item, quantity: 1 };
+                    return { name: item.name || 'غرض', quantity: item.quantity || item.amount || item.qty || 1 };
+                }),
+                headquarters: char.headquarters || [],
+                twitter: char.twitter || '',
+                clamped: char.clamped || false
+            };
+        });
+
+        res.json({
+            found: true,
+            user: req.session.user,
+            inGame: !!join,
+            activeCharacter: join ? join.character : 0,
+            characters
+        });
+    } catch (err) {
+        console.error('API /phone/me error:', err);
+        res.status(500).json({ error: 'Internal error', found: false });
+    }
+});
 
 // بيانات الإداري المسجل
 router.get('/admin/me', requireAdmin, async (req, res) => {

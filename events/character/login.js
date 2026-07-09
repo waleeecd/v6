@@ -2,7 +2,7 @@ const Discord = require('discord.js')
     , guildBase = require('../../Database/guildBase')
     , userBase = require('../../Database/userBase')
     , { convertText } = require("../../configs/functions")
-    , { maxJoins } = require("../../configs/info.json")
+    , { maxJoins, baseUrl } = require("../../configs/info.json")
     , { createCanvas, loadImage } = require('canvas');
 
 module.exports = {
@@ -215,9 +215,18 @@ module.exports = {
                         data.joins.push({ user: interaction.user.id, character: characterIndex }) // يضيفه في الاشخاص اللى سجلت في القيم أو الرحلة
                         await data.save();
 
+                        // زر الجوال — يفتح على الشخصية المسجل دخول بها
+                        let phoneRow = new Discord.ActionRowBuilder().addComponents(
+                            new Discord.ButtonBuilder()
+                                .setStyle(Discord.ButtonStyle.Link)
+                                .setURL(`${baseUrl}/phone/${characterIndex + 1}`)
+                                .setEmoji("📱")
+                                .setLabel("افتح جوالك")
+                        )
+
                         await i.update({
                             flags: [64],
-                            components: [],
+                            components: [phoneRow],
                             files: [],
                             embeds: [embed2.setDescription(`**:white_check_mark: | تـم تـسـجـيـل دخـولـك بـنـجـاح**`), embed],
                         })
